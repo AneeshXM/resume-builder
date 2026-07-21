@@ -1,0 +1,52 @@
+# Dependencies
+node_modules
+*/node_modules
+
+# Build outputs
+client/dist
+client/build
+
+# Logs
+*.log
+logs
+*.log.*
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Environment
+.env
+.env.*
+*.env
+
+# Test
+test
+tests
+coverage
+
+# Documentation
+*.md
+!README.md
+docs
+
+# Temporary files
+tmp
+temp
+*.tmp
+*.temp

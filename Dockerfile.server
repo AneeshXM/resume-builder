@@ -1,0 +1,51 @@
+# Resume Builder Server Dockerfile
+# Multi-stage build for optimized production image
+
+# Stage 1: Build the client
+FROM node:20-alpine AS client-builder
+
+WORKDIR /app/client
+
+COPY client/package*.json ./
+RUN npm ci
+
+COPY client/ ./
+RUN npm run build
+
+# Stage 2: Production server
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY server/package*.json ./
+
+# Install production dependencies only
+RUN npm ci --only=production
+
+# Copy server source
+COPY server/ ./
+
+# Copy built client from stage 1
+COPY --from=client-builder /app/client/dist ./client/dist
+
+# Create db directory with proper permissions
+RUN mkdir -p /app/server/db && \
+    chown -R node:node /app && \
+    chmod -R 755 /app
+
+# Switch to non-root user
+USER node
+
+# Environment variables
+ENV NODE_ENV=production
+ENV PORT=3001
+ENV CLIENT_URL=http://localhost:3001
+
+EXPOSE 3001
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:3001/api/health || exit 1
+
+CMD ["node", "index.js"]

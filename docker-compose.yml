@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # Development: Client (React with hot-reload)
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001/api
+    volumes:
+      - ./client/src:/app/src:delegated
+      - ./client/public:/app/public:delegated
+      - ./client/index.html:/app/index.html:delegated
+      - ./client/vite.config.js:/app/vite.config.js:delegated
+    depends_on:
+      - server
+    networks:
+      - resume-builder-network
+    profiles:
+      - dev
+
+  # Development: Server (Express API)
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - CLIENT_URL=http://localhost:5173
+      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
+    volumes:
+      - ./server:/app/server:delegated
+      - server-db-data:/app/server/db
+    depends_on:
+      - db
+    networks:
+      - resume-builder-network
+    profiles:
+      - dev
+
+  # Production: Combined Server (serves both API and static files)
+  server-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - CLIENT_URL=http://localhost:3001
+      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
+    volumes:
+      - server-db-data:/app/server/db
+    networks:
+      - resume-builder-network
+    profiles:
+      - prod
+    restart: unless-stopped
+
+  # Database (SQLite)
+  db:
+    image: alpine:latest
+    volumes:
+      - server-db-data:/data
+    networks:
+      - resume-builder-network
+    profiles:
+      - dev
+
+networks:
+  resume-builder-network:
+    driver: bridge
+
+volumes:
+  server-db-data:
+    driver: local
