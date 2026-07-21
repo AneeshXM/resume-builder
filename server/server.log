@@ -1,0 +1,15 @@
+nohup: ignoring input
+Server running on port 3001
+Refresh error: SqliteError: no such column: now
+    at Database.prepare (/workspace/project/resume-builder/server/node_modules/better-sqlite3/lib/methods/wrappers.js:5:21)
+    at refresh (file:///workspace/project/resume-builder/server/controllers/authController.js:138:24)
+    at Layer.handle [as handle_request] (/workspace/project/resume-builder/server/node_modules/express/lib/router/layer.js:95:5)
+    at next (/workspace/project/resume-builder/server/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/workspace/project/resume-builder/server/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/workspace/project/resume-builder/server/node_modules/express/lib/router/layer.js:95:5)
+    at /workspace/project/resume-builder/server/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/workspace/project/resume-builder/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/workspace/project/resume-builder/server/node_modules/express/lib/router/index.js:280:10)
+    at Function.handle (/workspace/project/resume-builder/server/node_modules/express/lib/router/index.js:175:3) {
+  code: 'SQLITE_ERROR'
+}
