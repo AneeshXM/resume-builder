@@ -1,0 +1,10 @@
+
+> resume-builder-client@1.0.0 dev
+> vite --port 3000
+
+
+  VITE v5.4.21  ready in 149 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help

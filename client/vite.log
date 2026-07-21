@@ -1,0 +1,7 @@
+
+> resume-builder-client@1.0.0 preview
+> vite preview --port 8083
+
+  ➜  Local:   http://localhost:8083/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help

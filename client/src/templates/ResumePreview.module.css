@@ -1,0 +1,401 @@
+.resume {
+  background: white;
+  color: #1a1a1a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 40px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* Header Styles */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #0052CC;
+}
+
+.name {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+.title {
+  font-size: 14px;
+  color: #0052CC;
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+
+.contact {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: #666;
+}
+
+.contact span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Content Styles */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section {
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0052CC;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.summary {
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Entry Styles */
+.entry {
+  margin-bottom: 14px;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.entryTitle {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.entrySubtitle {
+  font-size: 11px;
+  color: #666;
+  margin: 2px 0 0;
+}
+
+.entryDate {
+  font-size: 10px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.entryContent {
+  font-size: 10px;
+  color: #444;
+  margin-top: 6px;
+  padding-left: 12px;
+}
+
+.entryContent p {
+  margin: 2px 0;
+}
+
+.entryMeta {
+  font-size: 10px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.entryLink {
+  font-size: 9px;
+  color: #0052CC;
+}
+
+/* Skills */
+.skillCategory {
+  margin-bottom: 8px;
+}
+
+.skillCategory h4 {
+  font-size: 11px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #333;
+}
+
+.skillCategory p {
+  font-size: 10px;
+  color: #666;
+  margin: 0;
+}
+
+.skillsList {
+  font-size: 11px;
+  color: #444;
+}
+
+/* Languages */
+.languagesList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.language {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.languageName {
+  font-weight: 500;
+  color: #333;
+}
+
+.languageLevel {
+  font-size: 10px;
+  color: #666;
+}
+
+/* ============== MODERN TEMPLATE ============== */
+.modern {
+  padding: 0;
+}
+
+.modernHeader {
+  background: #0052CC;
+  color: white;
+  padding: 32px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modernHeader .name {
+  color: white;
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.modernHeader .title {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  margin: 0;
+}
+
+.modernContact {
+  text-align: right;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.modernContact div {
+  margin-bottom: 4px;
+}
+
+.modernContent {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 32px;
+  padding: 32px 40px;
+}
+
+.modernContent .content {
+  gap: 20px;
+}
+
+.modernSidebar {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.modernSidebar .sectionTitle {
+  font-size: 12px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.modernSidebar .skillCategory {
+  margin-bottom: 12px;
+}
+
+.modernSidebar .skillCategory h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.modernSidebar .skillCategory p {
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ============== MINIMAL TEMPLATE ============== */
+.minimal .header {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.minimal .name {
+  font-weight: 300;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.minimal .title {
+  color: #888;
+  font-weight: 400;
+}
+
+.minimalContact {
+  justify-content: flex-start;
+  margin-top: 16px;
+  gap: 20px;
+}
+
+.minimal .sectionTitle {
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: none;
+}
+
+.minimal .entry {
+  padding-left: 12px;
+  border-left: 2px solid #e0e0e0;
+}
+
+/* ============== EXECUTIVE TEMPLATE ============== */
+.executive .header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+  color: white;
+  padding: 40px;
+  margin: -40px -40px 24px;
+  border-bottom: none;
+}
+
+.executive .name {
+  color: white;
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.executive .title {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.executiveContact {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.executiveContact span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.executive .sectionTitle {
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 2px solid #1a1a1a;
+}
+
+/* ============== TECH TEMPLATE ============== */
+.tech {
+  font-family: 'JetBrains Mono', monospace;
+  padding: 32px;
+}
+
+.techHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #36B37E;
+}
+
+.techLeft .name {
+  font-size: 24px;
+  color: #1a1a1a;
+}
+
+.techLeft .title {
+  color: #36B37E;
+  font-size: 12px;
+}
+
+.techContact {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 9px;
+  color: #666;
+}
+
+.techSkills {
+  text-align: right;
+  max-width: 280px;
+}
+
+.techSkills h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: #36B37E;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.techSkillCategory {
+  font-size: 9px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.techSkillCategory strong {
+  color: #333;
+}
+
+.tech .sectionTitle {
+  color: #36B37E;
+  font-size: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tech .entryTitle {
+  font-size: 11px;
+}
+
+@media print {
+  .resume {
+    padding: 0;
+  }
+}

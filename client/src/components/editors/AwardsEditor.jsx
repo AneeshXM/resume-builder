@@ -1,0 +1,122 @@
+import { useState } from 'react';
+import { Plus, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Input, Textarea } from '../Input';
+import { Button } from '../Button';
+import { generateId } from '../../utils/formatters';
+import styles from './SectionEditor.module.css';
+
+export function AwardsEditor({ data = [], onChange }) {
+  const [expandedItems, setExpandedItems] = useState(new Set());
+
+  const toggleExpanded = (id) => {
+    const newExpanded = new Set(expandedItems);
+    if (newExpanded.has(id)) {
+      newExpanded.delete(id);
+    } else {
+      newExpanded.add(id);
+    }
+    setExpandedItems(newExpanded);
+  };
+
+  const handleAdd = () => {
+    const newItem = {
+      id: generateId(),
+      name: '',
+      issuer: '',
+      date: '',
+      description: ''
+    };
+    onChange([...data, newItem]);
+    setExpandedItems(new Set([...expandedItems, newItem.id]));
+  };
+
+  const handleUpdate = (id, field, value) => {
+    onChange(data.map(item => 
+      item.id === id ? { ...item, [field]: value } : item
+    ));
+  };
+
+  const handleDelete = (id) => {
+    onChange(data.filter(item => item.id !== id));
+    const newExpanded = new Set(expandedItems);
+    newExpanded.delete(id);
+    setExpandedItems(newExpanded);
+  };
+
+  return (
+    <div className={styles.listContainer}>
+      {data.map((item) => (
+        <div key={item.id} className={styles.listItem}>
+          <div 
+            className={styles.itemHeader}
+            onClick={() => toggleExpanded(item.id)}
+          >
+            <div className={styles.itemPreview}>
+              <span className={styles.itemTitle}>
+                {item.name || 'New Award'}
+              </span>
+              <span className={styles.itemSubtitle}>
+                {item.issuer || 'Click to edit'}
+              </span>
+            </div>
+            <div className={styles.itemActions}>
+              <button 
+                className={styles.expandButton}
+                onClick={(e) => { e.stopPropagation(); toggleExpanded(item.id); }}
+              >
+                {expandedItems.has(item.id) ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+              </button>
+              <button 
+                className={styles.deleteButton}
+                onClick={(e) => { e.stopPropagation(); handleDelete(item.id); }}
+              >
+                <Trash2 size={16} />
+              </button>
+            </div>
+          </div>
+
+          {expandedItems.has(item.id) && (
+            <div className={styles.itemContent}>
+              <div className={styles.grid}>
+                <div className={styles.fullWidth}>
+                  <Input
+                    label="Award Name"
+                    value={item.name}
+                    onChange={e => handleUpdate(item.id, 'name', e.target.value)}
+                    placeholder="Employee of the Year"
+                  />
+                </div>
+                <Input
+                  label="Issuing Organization"
+                  value={item.issuer}
+                  onChange={e => handleUpdate(item.id, 'issuer', e.target.value)}
+                  placeholder="TechCorp Inc."
+                />
+                <Input
+                  label="Date Received"
+                  value={item.date}
+                  onChange={e => handleUpdate(item.id, 'date', e.target.value)}
+                  placeholder="Dec 2022"
+                />
+                <div className={styles.fullWidth}>
+                  <Textarea
+                    label="Description (Optional)"
+                    value={item.description}
+                    onChange={e => handleUpdate(item.id, 'description', e.target.value)}
+                    placeholder="Recognized for exceptional contributions to project delivery..."
+                    maxLength={300}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+
+      <Button variant="secondary" onClick={handleAdd}>
+        <Plus size={16} />
+        Add Award
+      </Button>
+    </div>
+  );
+}
